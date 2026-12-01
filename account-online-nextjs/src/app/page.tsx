@@ -1,7 +1,4 @@
 "use client";
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { isAuthenticated } from "@/utils/local-storage/token";
 // UI Components
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/shared/footer/footer";
@@ -25,6 +22,7 @@ import { ConfirmClearModal } from "@/components/acc-online/confirm-clear-modal";
 import { FormStateProvider } from "@/contexts/form-state-context";
 // Hooks
 import { useMemo, useCallback, useState } from "react";
+
 import { useAccountImages } from "@/hooks/acc-online/use-account-images";
 import { useAccountOtp } from "@/hooks/acc-online/use-account-otp";
 import { useMasterData } from "@/hooks/acc-online/use-master-data";
@@ -36,19 +34,6 @@ import { useVerificationFlow } from "@/hooks/acc-online/use-verification-flow";
 import { LocationSubmitData } from "@/models/open-acc-online/address/open-acc-address.request.model";
 
 export default function OpenAccountPage() {
-  const router = useRouter();
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (!isAuthenticated()) {
-      router.replace("/login");
-    } else {
-      setReady(true);
-    }
-  }, [router]);
-
-  if (!ready) return null;
-
   return <OpenAccountContent />;
 }
 
